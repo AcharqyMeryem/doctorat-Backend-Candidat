@@ -7,8 +7,11 @@ Frontend : React (réécriture de l'ancien projet Angular `edoctorat-frontend`).
 
 1. **Une branche par personne** : `p1-professeur`, `p2-candidat`, `p3-labo`, `p4-admin`.
    Toujours partir de `setup-base` (ou `master` une fois mergée). Pull Request vers `master`.
-2. **Chacun touche SEULEMENT ses fichiers** : son controller, son service, ses DTO.
-   Les fichiers partagés ci-dessous : on en discute dans le groupe avant de les modifier.
+2. **Un seul controller : `controller/ApiController`** (demandé par le prof), découpé en 4 sections.
+   Chacun écrit **seulement dans sa section**, avec 2-3 lignes par méthode qui appellent **son service** :
+   P1 → `ProfesseurService`, P2 → `CandidatService`, P3 → `LaboService`, P4 → `AdminService`.
+   Toute la logique métier va dans le service. Faire **Git → Pull** avant chaque push.
+   Les autres fichiers partagés ci-dessous : on en discute dans le groupe avant de les modifier.
 3. **Ne jamais recevoir l'id du prof / candidat depuis le frontend.** On le récupère depuis la session :
    ```java
    Professeur prof = currentUserService.getProfesseur();
@@ -29,7 +32,8 @@ Frontend : React (réécriture de l'ancien projet Angular `edoctorat-frontend`).
 |---|---|
 | `security/CurrentUserService` | utilisateur connecté depuis la session |
 | `config/WebSecurityConfig` | CORS pour React, 401 JSON, login `/api/login`, logout `/api/logout`, rôles par préfixe d'URL |
-| `controller/AuthController` | `GET /api/get-user-info/` → nom, prénom, email, groups |
+| `controller/ApiController` | LE controller unique (4 sections) + `GET /api/get-user-info/` |
+| `service/ProfesseurService`, `CandidatService`, `LaboService`, `AdminService` | un service par personne (P1 a un exemple : `mesSujets`) |
 | `dto/PageResult`, `dto/DtoMapper`, `dto/ProfesseurDto`, `dto/SujetDto` | formats JSON communs |
 | `service/CalendrierService` | vérification des délais |
 | `exception/GlobalExceptionHandler` | erreurs en JSON |
@@ -54,7 +58,7 @@ Un directeur de labo est aussi un prof : son `auth_user` doit avoir les 2 groupe
 
 ## 1. Backend : partage du travail
 
-### P1 : Professeur → `ProfesseurController` + `SujetService`
+### P1 : Professeur → section P1 de `ApiController` + `ProfesseurService`
 
 | Méthode | URL | Description |
 |---|---|---|
@@ -71,7 +75,7 @@ Un directeur de labo est aussi un prof : son `auth_user` doit avoir les 2 groupe
 
 Règles : `nombreProposer` du prof (max de sujets), co-directeur ≠ directeur.
 
-### P2 : Candidat → `CandidatController` + `CandidatService`
+### P2 : Candidat → section P2 de `ApiController` + `CandidatService`
 
 | Méthode | URL | Description |
 |---|---|---|
@@ -87,7 +91,7 @@ Règles : `nombreProposer` du prof (max de sujets), co-directeur ≠ directeur.
 
 Règles : pas 2 fois le même sujet (`existsByCandidatAndSujet`), max de choix (ex : 3), profil complet avant de postuler.
 
-### P3 : Directeur de labo → `LaboController` + `CommissionService`
+### P3 : Directeur de labo → section P3 de `ApiController` + `LaboService`
 
 | Méthode | URL | Description |
 |---|---|---|
@@ -110,7 +114,7 @@ if (!aUnExterne)
 ```
 Décisions (`Examiner.decision`) : `Liste principale`, `Liste d'attente`, `Rejeter`, `Absent`.
 
-### P4 : CED / Pôle / Scolarité → `AdminController` + `ResultatService`
+### P4 : CED / Pôle / Scolarité → section P4 de `ApiController` + `AdminService`
 
 | Méthode | URL | Description |
 |---|---|---|
