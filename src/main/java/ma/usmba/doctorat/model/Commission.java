@@ -33,4 +33,14 @@ public class Commission {
             joinColumns = @JoinColumn(name = "commission_id"),
             inverseJoinColumns = @JoinColumn(name = "professeur_id"))
     private List<Professeur> professeurs = new ArrayList<>();
+
+    /** Sujets examinés par cette commission (attendu par le frontend). */
+    @ManyToMany
+    @JoinTable(name = "professeur_commission_sujets",
+            joinColumns = @JoinColumn(name = "commission_id"),
+            inverseJoinColumns = @JoinColumn(name = "sujet_id"))
+    private List<Sujet> sujets = new ArrayList<>();
+
+    /** Commission validée par le directeur de labo. */
+    private boolean valider;
 }

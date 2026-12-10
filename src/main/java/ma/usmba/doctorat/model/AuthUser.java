@@ -1,5 +1,7 @@
 package ma.usmba.doctorat.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;                    // ⬅️ JDID
@@ -13,6 +15,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "auth_user")
+@JsonIgnoreProperties({"authorities", "userPermissions", "groups", "hibernateLazyInitializer", "handler"})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,6 +26,7 @@ public class AuthUser implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @JsonIgnore // ne jamais envoyer le mot de passe au frontend
     private String password;
 
     @Column(name = "last_login")

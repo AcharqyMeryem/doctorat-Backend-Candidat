@@ -10,7 +10,7 @@
 <div th:if="${param.logout}">
     Vous avez été déconnecté.
 </div>
-<form th:action="@{/login}" method="post">
+<form th:action="@{/api/login}" method="post">
     <div><label> Identifiant : <input type="text" name="username"/> </label></div>
     <div><label> Mot de passe : <input type="password" name="password"/> </label></div>
     <div><input type="submit" value="Connexion"/></div>
