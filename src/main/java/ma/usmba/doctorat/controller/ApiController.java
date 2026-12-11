@@ -30,10 +30,10 @@ import java.util.List;
 public class ApiController {
 
     private final CurrentUserService currentUserService;
-    private final ProfesseurService professeurService; // P1
-    private final CandidatService candidatService;     // P2
-    private final LaboService laboService;             // P3
-    private final AdminService adminService;           // P4
+    private final ProfesseurService professeurService; // P1 Boutayna
+    private final CandidatService candidatService;     // P2 Meryem
+    private final LaboService laboService;             // P3 Nour el Houda
+    private final AdminService adminService;           // P4 Hiba
 
     // =====================================================================
     // COMMUN : utilisateur connecté

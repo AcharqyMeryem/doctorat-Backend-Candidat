@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * P2 : CANDIDAT (profil / CV, diplômes, annexes, postuler, notifications).
+ * P2 (Meryem) : CANDIDAT (profil / CV, diplômes, annexes, postuler, notifications).
  * Toute la logique métier de cette partie est ici.
  * Le ApiController appelle seulement les méthodes de ce service.
  */

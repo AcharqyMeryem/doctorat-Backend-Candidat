@@ -1,11 +1,13 @@
 # eDoctorat : plan de travail (4 personnes)
 
+Équipe : **P1 Boutayna** · **P2 Meryem** · **P3 Nour el Houda** · **P4 Hiba**
+
 Backend : Spring Boot 4 + MySQL + session (login formulaire ou Google).
 Frontend : React (réécriture de l'ancien projet Angular `edoctorat-frontend`).
 
 ## 0. Règles communes (à lire avant de coder)
 
-1. **Une branche par personne** : `p1-professeur`, `p2-candidat`, `p3-labo`, `p4-admin`.
+1. **Une branche par personne** : `p1-professeur` (Boutayna), `p2-candidat` (Meryem), `p3-labo` (Nour el Houda), `p4-admin` (Hiba).
    Toujours partir de `setup-base` (ou `master` une fois mergée). Pull Request vers `master`.
 2. **Un seul controller : `controller/ApiController`** (demandé par le prof), découpé en 4 sections.
    Chacun écrit **seulement dans sa section**, avec 2-3 lignes par méthode qui appellent **son service** :
@@ -58,7 +60,7 @@ Un directeur de labo est aussi un prof : son `auth_user` doit avoir les 2 groupe
 
 ## 1. Backend : partage du travail
 
-### P1 : Professeur → section P1 de `ApiController` + `ProfesseurService`
+### P1 (Boutayna) : Professeur → section P1 de `ApiController` + `ProfesseurService`
 
 | Méthode | URL | Description |
 |---|---|---|
@@ -75,7 +77,7 @@ Un directeur de labo est aussi un prof : son `auth_user` doit avoir les 2 groupe
 
 Règles : `nombreProposer` du prof (max de sujets), co-directeur ≠ directeur.
 
-### P2 : Candidat → section P2 de `ApiController` + `CandidatService`
+### P2 (Meryem) : Candidat → section P2 de `ApiController` + `CandidatService`
 
 | Méthode | URL | Description |
 |---|---|---|
@@ -91,7 +93,7 @@ Règles : `nombreProposer` du prof (max de sujets), co-directeur ≠ directeur.
 
 Règles : pas 2 fois le même sujet (`existsByCandidatAndSujet`), max de choix (ex : 3), profil complet avant de postuler.
 
-### P3 : Directeur de labo → section P3 de `ApiController` + `LaboService`
+### P3 (Nour el Houda) : Directeur de labo → section P3 de `ApiController` + `LaboService`
 
 | Méthode | URL | Description |
 |---|---|---|
@@ -114,7 +116,7 @@ if (!aUnExterne)
 ```
 Décisions (`Examiner.decision`) : `Liste principale`, `Liste d'attente`, `Rejeter`, `Absent`.
 
-### P4 : CED / Pôle / Scolarité → section P4 de `ApiController` + `AdminService`
+### P4 (Hiba) : CED / Pôle / Scolarité → section P4 de `ApiController` + `AdminService`
 
 | Méthode | URL | Description |
 |---|---|---|
@@ -144,10 +146,10 @@ Stack conseillée : Vite + React + React Router + axios (`withCredentials: true`
 
 | | Pages (anciennes pages Angular) |
 |---|---|
-| **P1** | **Base du projet d'abord** : Vite, routes, `AuthContext` (appelle `/api/get-user-info/`), `ProtectedRoute` par rôle, layout/sidebar, client axios. Puis pages Professeur : sujets, candidats, commissions, résultats, inscrits |
-| **P2** | Candidat : profil / infos personnelles, parcours (diplômes + annexes), postuler, sujets choisis, notifications |
-| **P3** | Directeur labo : sujets, commissions (formulaire avec choix des profs), candidats, présélection (notes), résultats |
-| **P4** | Pages publiques (accueil, login, inscription) + Pôle (calendrier, sujets, commissions, candidats, communiquer, inscriptions) + CED + Scolarité |
+| **P1 Boutayna** | **Base du projet d'abord** : Vite, routes, `AuthContext` (appelle `/api/get-user-info/`), `ProtectedRoute` par rôle, layout/sidebar, client axios. Puis pages Professeur : sujets, candidats, commissions, résultats, inscrits |
+| **P2 Meryem** | Candidat : profil / infos personnelles, parcours (diplômes + annexes), postuler, sujets choisis, notifications |
+| **P3 Nour el Houda** | Directeur labo : sujets, commissions (formulaire avec choix des profs), candidats, présélection (notes), résultats |
+| **P4 Hiba** | Pages publiques (accueil, login, inscription) + Pôle (calendrier, sujets, commissions, candidats, communiquer, inscriptions) + CED + Scolarité |
 
 **Important : utiliser le proxy de Vite** pour que le cookie de session passe sans problème
 (React sur `http://localhost:5173`, backend sur `https://localhost:8443`) :

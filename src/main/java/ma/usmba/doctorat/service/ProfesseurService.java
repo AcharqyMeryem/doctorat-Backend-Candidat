@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * P1 : PROFESSEUR (sujets, candidats de mes sujets, commissions, résultats, inscrits).
+ * P1 (Boutayna) : PROFESSEUR (sujets, candidats de mes sujets, commissions, résultats, inscrits).
  * Toute la logique métier de cette partie est ici.
  * Le ApiController appelle seulement les méthodes de ce service.
  */

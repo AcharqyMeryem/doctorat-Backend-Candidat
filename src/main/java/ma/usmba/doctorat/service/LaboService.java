@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * P3 : DIRECTEUR DE LABO (commissions : min 3 profs + 1 externe, notes dossier/orale, PV).
+ * P3 (Nour el Houda) : DIRECTEUR DE LABO (commissions : min 3 profs + 1 externe, notes dossier/orale, PV).
  * Toute la logique métier de cette partie est ici.
  * Le ApiController appelle seulement les méthodes de ce service.
  */

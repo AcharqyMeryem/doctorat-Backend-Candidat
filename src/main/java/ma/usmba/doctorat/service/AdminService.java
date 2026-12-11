@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * P4 : PÔLE / CED / SCOLARITÉ (calendrier, publication des sujets et résultats, inscriptions).
+ * P4 (Hiba) : PÔLE / CED / SCOLARITÉ (calendrier, publication des sujets et résultats, inscriptions).
  * Toute la logique métier de cette partie est ici.
  * Le ApiController appelle seulement les méthodes de ce service.
  */
