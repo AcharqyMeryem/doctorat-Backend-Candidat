@@ -41,6 +41,23 @@ Frontend : React (réécriture de l'ancien projet Angular `edoctorat-frontend`).
 | `exception/GlobalExceptionHandler` | erreurs en JSON |
 | `repository/*` | un repository par entité |
 
+### Données de test (`config/TestDataInit`)
+
+Créées automatiquement au premier lancement (si la base est vide). Mot de passe pour tous : `test123`.
+
+| Compte | Rôles |
+|---|---|
+| prof1@test.ma | PROFESSEUR + DIRECTEUR_LABO (LIIAN) |
+| prof2@test.ma, prof3@test.ma | PROFESSEUR (LIIAN) |
+| prof4@test.ma | PROFESSEUR + DIRECTEUR_LABO (LSIA, externe pour LIIAN) |
+| ced@test.ma | PROFESSEUR + DIRECTEUR_CED |
+| pole@test.ma | DIRECTEUR_POLE |
+| scolarite@test.ma | SCOLARITE |
+| candidat1@test.ma, candidat2@test.ma | CANDIDAT |
+
++ 1 CED, 2 labos, 1 formation doctorale, 4 sujets publiés, 2 candidats avec diplômes,
+calendrier ouvert (`PROPOSER_SUJET`, `POSTULER`). Pour tout recréer : `DROP DATABASE doctorat_db; CREATE DATABASE doctorat_db;` puis relancer.
+
 ### Sécurité par préfixe d'URL
 
 | Préfixe | Rôle exigé (table `auth_group`) |
