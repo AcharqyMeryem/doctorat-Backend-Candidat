@@ -59,7 +59,6 @@ public class WebSecurityConfig {
                         PathPatternRequestMatcher.withDefaults().matcher("/api/**")))
                 // Login par formulaire depuis React : POST /api/login (username, password en x-www-form-urlencoded)
                 .formLogin(form -> form
-                        .loginPage("/login")
                         .loginProcessingUrl("/api/login")
                         .successHandler((req, res, auth) -> res.setStatus(HttpStatus.OK.value()))
                         .failureHandler((req, res, ex) -> res.sendError(HttpStatus.UNAUTHORIZED.value(), "Identifiants incorrects"))
@@ -67,7 +66,6 @@ public class WebSecurityConfig {
                 )
                 // Login Google : React redirige vers /oauth2/authorization/google, puis retour vers le frontend
                 .oauth2Login(oauth -> oauth
-                        .loginPage("/login")
                         .userInfoEndpoint(info -> info.oidcUserService(oidcUserService))
                         .defaultSuccessUrl(frontendUrl, true)
                 )
