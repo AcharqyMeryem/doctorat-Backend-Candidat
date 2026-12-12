@@ -22,7 +22,8 @@ public class DataInit {
             if (repo.findByUsername("master").isEmpty()) {
                 AuthUser u = new AuthUser("master", encoder.encode("master"));
                 u.setEmail("master@test.ma");
-                u.setMessage("Bienvenue sur eDoctorat");
+                u.setFirstName("Master");
+                u.setLastName("Test");
                 repo.save(u);
             }
         };

@@ -54,9 +54,6 @@ public class AuthUser implements UserDetails {
     @Column(name = "date_joined")
     private LocalDateTime dateJoined;
 
-    @Column(name = "message")
-    private String message;
-
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "auth_user_groups",
             joinColumns = @JoinColumn(name = "user_id"),

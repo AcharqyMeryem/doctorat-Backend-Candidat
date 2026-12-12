@@ -27,5 +27,6 @@ public class Laboratoire {
     private Professeur directeur;
 
     @ManyToOne
+    @JoinColumn(name = "etablissement_id")
     private Etablissement etablissement;
 }

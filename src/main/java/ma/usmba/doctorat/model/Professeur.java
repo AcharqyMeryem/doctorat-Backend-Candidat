@@ -24,6 +24,7 @@ public class Professeur {
     private int nombreProposer;
 
     @ManyToOne
+    @JoinColumn(name = "etablissement_id")
     private Etablissement etablissement;
 
     @Column(name = "labo_id")

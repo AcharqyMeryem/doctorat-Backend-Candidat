@@ -27,5 +27,6 @@ public class FormationDoctorale {
     private Ced ced;
 
     @ManyToOne
+    @JoinColumn(name = "etablissement_id")
     private Etablissement etablissement;
 }
