@@ -1,8 +1,16 @@
 package ma.usmba.doctorat.dto;
 
+import lombok.*;
+
 import java.util.List;
 
-/** Réponse de /api/get-user-info/ (même format que le modèle UserInfo du frontend). */
-public record UserInfoDto(String nom, String prenom, String email, String pathPhoto,
-                          List<String> groups, Object misc) {
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class UserInfoDto {
+    private String nom;
+    private String prenom;
+    private String email;
+    private List<String> groups;
 }

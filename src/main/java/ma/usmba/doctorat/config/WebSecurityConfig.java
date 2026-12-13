@@ -1,7 +1,8 @@
 package ma.usmba.doctorat.config;
 
-import lombok.RequiredArgsConstructor;
+
 import ma.usmba.doctorat.service.CustomOidcUserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,13 +26,13 @@ import java.util.List;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-@RequiredArgsConstructor
 public class WebSecurityConfig {
 
-    private final CustomOidcUserService oidcUserService;
+    @Autowired
+    private CustomOidcUserService oidcUserService;
 
-    /** URL du frontend React (Vite = 5173). À mettre dans application.properties : app.frontend-url=... */
-    @Value("${app.frontend-url:http://localhost:5173}")
+    /** URL du frontend Angular du prof (port 4200). */
+    @Value("${app.frontend-url:http://localhost:4200}")
     private String frontendUrl;
 
     @Bean

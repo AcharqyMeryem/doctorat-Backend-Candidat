@@ -1,4 +1,14 @@
 package ma.usmba.doctorat.dto;
 
-public record ProfesseurDto(Long id, String nom, String prenom, String grade, Long laboId) {
+import lombok.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class ProfesseurDto {
+    private Long id;
+    private String nom;
+    private String prenom;
+    private String grade;
 }

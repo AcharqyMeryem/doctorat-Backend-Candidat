@@ -1,8 +1,17 @@
 package ma.usmba.doctorat.dto;
 
-import ma.usmba.doctorat.model.FormationDoctorale;
+import lombok.*;
 
-public record SujetDto(Long id, ProfesseurDto professeur, ProfesseurDto coDirecteur,
-                       String titre, String description,
-                       FormationDoctorale formationDoctorale, boolean publier) {
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class SujetDto {
+    private Long id;
+    private String titre;
+    private String description;
+    private String formationDoctorale;
+    private boolean publier;
+    private ProfesseurDto professeur;
+    private ProfesseurDto coDirecteur;
 }
