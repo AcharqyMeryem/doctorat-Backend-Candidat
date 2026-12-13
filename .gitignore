@@ -34,3 +34,5 @@ build/
 
 src/main/resources/application.properties
 src/main/resources/keystore.p12
+### Fichiers envoyés par les candidats (CV, photos, relevés) ###
+uploads/
